@@ -229,6 +229,24 @@ The full log (every non-obvious choice, with the bug that motivated it) is in
 
 Eleven more, with workarounds, in [`docs/known-issues.md`](docs/known-issues.md).
 
+## Testing
+
+```bash
+uv run pytest -q   # 34 unit tests: slicer, clustering, ADSR, loop finder, pitched slicer, smoke
+```
+
+`tests/acceptance/run_playback_check.py` is a headless check that a kit actually plays. It
+builds a MIDI file from the kit's own `kit.sfz` regions, renders it with `sfizz_render`, and
+verifies audio lands at each expected note with the right velocity-layer trend. It covers the
+SFZ output only; DecentSampler has no headless renderer. It needs `sfizz_render` built once
+(the script prints the steps) and is not collected by pytest:
+
+```bash
+uv run python tests/acceptance/run_playback_check.py --kit-dir path/to/kit
+```
+
+Details in [`tests/acceptance/README.md`](tests/acceptance/README.md).
+
 ## Roadmap
 
 **`--quality high`** adds Banquet query-conditioned separation (pitched), DeepFilterNet3

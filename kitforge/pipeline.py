@@ -339,7 +339,6 @@ def _banquet_refine(
         return refined_path
 
     import soundfile as sf
-    import numpy as np
 
     query_path = stems_dir / f"_query_{instrument.replace(' ', '_')}.wav"
 

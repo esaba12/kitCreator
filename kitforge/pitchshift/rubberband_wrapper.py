@@ -11,6 +11,5 @@ def pitch_shift(audio: np.ndarray, sr: int, semitones: float) -> np.ndarray:
     if semitones == 0.0:
         return audio.astype(np.float32)
 
-    ratio = 2.0 ** (semitones / 12.0)
     shifted = pyrubberband.pitch_shift(audio, sr, n_steps=semitones)
     return shifted.astype(np.float32)

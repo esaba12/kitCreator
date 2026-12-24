@@ -12,7 +12,7 @@ def test_bandpass_attenuates_out_of_band_energy():
     high = np.sin(2 * np.pi * 10000.0 * t)
     mixed = (low + high).astype(np.float32)
 
-    filtered = slicer._bandpass(mixed, SR, 6000, 20000)
+    slicer._bandpass(mixed, SR, 6000, 20000)
 
     low_only_energy = np.sqrt(np.mean(slicer._bandpass(low.astype(np.float32), SR, 6000, 20000) ** 2))
     high_only_energy = np.sqrt(np.mean(slicer._bandpass(high.astype(np.float32), SR, 6000, 20000) ** 2))

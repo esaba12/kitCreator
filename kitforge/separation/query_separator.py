@@ -1,8 +1,6 @@
 """Query-based sub-instrument separation via Banquet (kwatcharasupat/query-bandit)."""
 from __future__ import annotations
 
-import contextlib
-import io
 import logging
 import os
 import subprocess

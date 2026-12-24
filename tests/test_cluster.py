@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 import kitforge.timbre.clap_embed as clap_embed
 from kitforge.extract.cluster import pick_diverse_rr, pick_medoid

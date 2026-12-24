@@ -156,7 +156,6 @@ def _export_mc101(mc101_str: str, song_path: Path, instrument: str, result) -> N
         if result.sample_dir is None:
             console.print("[red]No sample dir, cannot export to MC-101[/red]")
             return
-        from kitforge.extract.slicer import OneShot
         shots = _load_drum_shots(result.sample_dir)
         if not shots:
             console.print("[yellow]No shots found in sample dir[/yellow]")

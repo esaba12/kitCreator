@@ -56,9 +56,11 @@ def write_drum_sfz(one_shots: list[OneShot], sfz_path: Path) -> None:
             rr_count = len(vel_shots)
             for shot in vel_shots:
                 rel_path = shot.path.relative_to(sfz_path.parent)
-                region = f"<region> sample={rel_path} lovel={vel_low} hivel={vel_high}"
+                # sample= goes last: SFZ reads it to end of line, so paths with spaces work.
+                region = f"<region> lovel={vel_low} hivel={vel_high}"
                 if rr_count > 1:
                     region += f" seq_position={shot.rr_index + 1} seq_length={rr_count}"
+                region += f" sample={rel_path}"
                 lines.append(region)
 
     sfz_path.write_text("\n".join(lines) + "\n")
@@ -74,8 +76,7 @@ def write_pitched_sfz(shots: list[PitchedShot], sfz_path: Path) -> None:
     for shot in sorted(shots, key=lambda s: s.lokey):
         rel_path = shot.path.relative_to(sfz_path.parent)
         region = (
-            f"<region> sample={rel_path}"
-            f" lokey={shot.lokey} hikey={shot.hikey}"
+            f"<region> lokey={shot.lokey} hikey={shot.hikey}"
             f" pitch_keycenter={shot.midi_note}"
         )
         if shot.ampeg_attack is not None:
@@ -88,5 +89,7 @@ def write_pitched_sfz(shots: list[PitchedShot], sfz_path: Path) -> None:
             region += f" ampeg_release={shot.ampeg_release:.3f}"
         if shot.loop_start is not None:
             region += f" loop_mode=loop_continuous loop_start={shot.loop_start} loop_end={shot.loop_end}"
+        # sample= goes last: SFZ reads it to end of line, so paths with spaces work.
+        region += f" sample={rel_path}"
         lines.append(region)
     sfz_path.write_text("\n".join(lines) + "\n")
